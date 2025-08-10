@@ -1,10 +1,11 @@
 import Hero from "../components/Hero";
+import Features from "../components/Features";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      {/* We will later add Bento Grid, Stats, Testimonials here */}
+      <Features />
     </>
   );
 }
