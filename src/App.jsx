@@ -2,46 +2,22 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout";
 import Features from "@/components/Features";
+import GlobalAnimatedBackground from "@/components/GlobalAnimatedBackground";
 
 // Lazy load components for better performance
 const LoginPage = lazy(() => import("@/pages/Login"));
 const SignupPage = lazy(() => import("@/pages/Signup"));
 
-// Enhanced Hero Component with Magic UI
+// Enhanced Hero Component - Remove the AnimatedBackground from here since it's now global
 const EnhancedHero = () => {
   return (
     <div className="relative min-h-screen overflow-hidden">
-      {/* Optimized Background */}
-      <div className="fixed inset-0 bg-gradient-to-br from-black via-purple-900/20 to-black">
-        {/* Animated gradient overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/30 via-transparent to-blue-900/30 animate-pulse" />
-        
-        {/* Floating particles */}
-        <div className="absolute inset-0">
-          {[...Array(20)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute rounded-full bg-white/10 animate-float"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                width: `${Math.random() * 4 + 2}px`,
-                height: `${Math.random() * 4 + 2}px`,
-                animationDelay: `${Math.random() * 5}s`,
-                animationDuration: `${Math.random() * 3 + 4}s`,
-              }}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Content */}
+      {/* Content - Remove the old AnimatedBackground and Spotlight components */}
       <section className="relative z-10 w-full py-32 flex items-center justify-center min-h-screen">
         <div className="w-full max-w-7xl text-center px-4">
-          {/* Typing Animation Component */}
+          {/* Your existing hero content remains the same */}
           <TypingAnimation text="Build Fast at" className="text-5xl md:text-7xl lg:text-8xl font-bold mb-4 bg-gradient-to-r from-white via-gray-100 to-white bg-clip-text text-transparent block" />
           
-          {/* Video Text Effect */}
           <div className="relative inline-block mb-8">
             <span className="text-5xl md:text-7xl lg:text-8xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent animate-pulse block">
               Hackathons 🚀
@@ -49,14 +25,12 @@ const EnhancedHero = () => {
             <div className="absolute inset-0 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 opacity-20 blur-xl animate-pulse" />
           </div>
 
-          {/* Enhanced Subtitle */}
           <p className="max-w-3xl mx-auto text-lg md:text-xl text-gray-300 mb-12 leading-relaxed opacity-90 animate-fade-in">
             A pre-built UI template with all the essential components you need to ship your next hackathon project 
             <span className="text-purple-300 font-semibold animate-pulse"> faster than ever</span>. 
             Focus on your idea, not the boilerplate.
           </p>
 
-          {/* Enhanced CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
             <ShimmerButton href="#features">
               Get Started
@@ -73,7 +47,6 @@ const EnhancedHero = () => {
             </GlowButton>
           </div>
 
-          {/* Enhanced feature highlights */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {[
               { icon: "⚡", text: "Lightning Fast Setup" },
@@ -89,7 +62,7 @@ const EnhancedHero = () => {
   );
 };
 
-// Magic UI Components
+// Keep your existing Magic UI components
 const TypingAnimation = ({ text, className = "" }) => {
   const [displayedText, setDisplayedText] = React.useState("");
   const [isComplete, setIsComplete] = React.useState(false);
@@ -127,9 +100,7 @@ const ShimmerButton = ({ children, href, className = "", ...props }) => {
       <span className="relative z-10 flex items-center">
         {children}
       </span>
-      {/* Shimmer effect */}
       <div className="absolute inset-0 -top-1 -bottom-1 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-      {/* Glow effect */}
       <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 opacity-0 group-hover:opacity-30 blur-xl transition-opacity duration-300" />
     </a>
   );
@@ -161,7 +132,6 @@ const FeatureCard = ({ icon, text, index }) => {
       <span className="text-gray-300 group-hover:text-white transition-colors duration-300 font-medium">
         {text}
       </span>
-      {/* Subtle glow effect */}
       <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
     </div>
   );
@@ -169,7 +139,7 @@ const FeatureCard = ({ icon, text, index }) => {
 
 // Loading Component
 const LoadingSpinner = () => (
-  <div className="min-h-screen bg-black flex items-center justify-center">
+  <div className="min-h-screen flex items-center justify-center">
     <div className="w-16 h-16 border-4 border-purple-500/30 border-t-purple-500 rounded-full animate-spin"></div>
   </div>
 );
@@ -185,7 +155,10 @@ function HomePage() {
 
 export default function App() {
   return (
-    <div className="relative min-h-screen bg-black">
+    <div className="relative min-h-screen">
+      {/* Global Animated Background */}
+      <GlobalAnimatedBackground />
+      
       {/* Global Styles */}
       <style jsx global>{`
         @keyframes float {
@@ -247,6 +220,10 @@ export default function App() {
           
           .transform {
             transform: none !important;
+          }
+          
+          canvas {
+            display: none;
           }
         }
       `}</style>
