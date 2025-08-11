@@ -4,7 +4,7 @@ import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import LoginPage from "@/pages/Login";
 import SignupPage from "@/pages/Signup";
-import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
+import { AnimatedBackground } from "@/components/UI/AnimatedBackground";
 function HomePage() {
   return (
 
