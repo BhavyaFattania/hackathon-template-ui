@@ -10,6 +10,9 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Aurora background gradient variable */
+  --aurora: linear-gradient(115deg, #7f5af0 0%, #2cb67d 50%, #ff6b6b 100%);
 }
 
 * {
@@ -29,6 +32,42 @@ body {
   min-height: 100vh;
   width: 100%;
 }
+
+/* Aurora background styles for AuroraBackground component */
+.aurora-bg {
+  background-image: var(--aurora), var(--aurora);
+  background-size: 300%, 200%;
+  background-position: 50% 50%, 50% 50%;
+  animation: auroraMove 8s ease-in-out infinite alternate;
+}
+
+.aurora-blur {
+  filter: blur(10px);
+}
+
+.aurora-mask {
+  mask-image: radial-gradient(ellipse at 100% 0%, black 10%, transparent 70%);
+}
+
+/* Aurora animation */
+.animate-aurora {
+  animation: auroraMove 8s ease-in-out infinite alternate;
+}
+
+@keyframes auroraMove {
+  0% {
+    background-position: 50% 50%, 50% 50%;
+  }
+  100% {
+    background-position: 100% 0%, 0% 100%;
+  }
+}
+
+/* Optional: mask for radial gradient effect */
+.aurora-mask {
+  mask-image: radial-gradient(ellipse at 100% 0%, black 10%, transparent 70%);
+}
+
 
 a {
   font-weight: 500;
@@ -109,7 +148,17 @@ button:focus-visible {
 .zoom-in-95 {
   animation: zoomIn 0.2s ease-out;
 }
-
+@theme inline {
+  --animate-aurora: aurora 60s linear infinite;
+  @keyframes aurora {
+    from {
+      background-position: 50% 50%, 50% 50%;
+    }
+    to {
+      background-position: 350% 50%, 350% 50%;
+    }
+  }
+}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
