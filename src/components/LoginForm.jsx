@@ -7,9 +7,10 @@ export default function LoginForm() {
       <div className="w-full max-w-md px-4">
         <MagicCard
           className="p-8 shadow-2xl border-white/20 hover:shadow-purple-500/25 transition-all duration-500"
-          gradientSize={250}
+          gradientSize={500}
           gradientColor="#8b5cf6"
           gradientOpacity={0.15}
+          
         >
           {/* Header */}
           <div className="text-center mb-8">
