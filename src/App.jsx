@@ -4,7 +4,7 @@ import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import LoginPage from "@/pages/Login";
 import SignupPage from "@/pages/Signup";
-import { SimpleWavesBackground as VantaWavesBackground } from "@/components/ui/VantaWavesBackground";
+import { SimpleWavesBackground as VantaWavesBackground } from "@/components/UI/VantaWavesBackground";
 
 function HomePage() {
   return (
