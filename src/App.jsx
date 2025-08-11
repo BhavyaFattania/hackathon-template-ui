@@ -4,10 +4,10 @@ import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import LoginPage from "@/pages/Login";
 import SignupPage from "@/pages/Signup";
-import { AnimatedBackground } from "@/components/UI/AnimatedBackground";
+import { VantaWavesBackground } from "@/components/UI/VantaWavesBackground";
+
 function HomePage() {
   return (
-
     <MainLayout>
       <Hero />
       <Features />
@@ -18,7 +18,24 @@ function HomePage() {
 export default function App() {
   return (
     <div style={{ position: 'relative', minHeight: '100vh', overflow: 'hidden' }}>
-      <AnimatedBackground style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: -1 }} />
+      {/* Vanta Waves Background - Fixed positioning */}
+      <VantaWavesBackground 
+        style={{ 
+          position: 'fixed', 
+          top: 0, 
+          left: 0, 
+          width: '100vw', 
+          height: '100vh', 
+          zIndex: -1 
+        }}
+        // Customize the waves effect
+        waveHeight={25}
+        waveSpeed={1.2}
+        color={0x1a1a2e}
+        shininess={40}
+      />
+      
+      {/* App Content */}
       <Router>
         <Routes>
           <Route path="/" element={<HomePage />} />
