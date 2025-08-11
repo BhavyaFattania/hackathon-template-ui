@@ -12,10 +12,10 @@ export default function LoginPage() {
       </div>
       
       {/* Main Content */}
-      <div className="flex-1 flex items-center justify-center px-4 py-20">
+      <div className="flex-1 flex items-center justify-center px-4 py-20 ">
         <div className="w-full max-w-md">
           <MagicCard
-            className="p-8 shadow-2xl border-white/20 hover:shadow-purple-500/25 transition-all duration-500"
+            className="p-8 shadow-2xl border-white/20 hover:shadow-purplse-500/25 transition-all duration-500"
             gradientSize={250}
             gradientColor="#8b5cf6"
             gradientOpacity={0.15}

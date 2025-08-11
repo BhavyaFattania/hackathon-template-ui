@@ -37,7 +37,7 @@ const TypingAnimation = ({
 // Video Text Component
 const VideoText = ({ 
   children, 
-  videoSrc = "https://videos.pexels.com/video-files/5377684/5377684-uhd_2732_1440_25fps.mp4",
+  videoSrc = "https://cdn.magicui.design/ocean-small.webm",
   className = "" 
 }) => {
   const [isLoaded, setIsLoaded] = useState(false);
