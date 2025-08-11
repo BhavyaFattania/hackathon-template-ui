@@ -6,20 +6,25 @@ export const VantaWavesBackground = ({
   children,
   waveHeight = 20,
   waveSpeed = 1,
-  color = 0x1a1a2e,
-  shininess = 30,
+  color = 0x000000,
+  shininess = 80,
   zoom = 0.75,
   ...props
 }) => {
   const vantaRef = useRef(null);
   const vantaEffect = useRef(null);
   const [isVantaLoaded, setIsVantaLoaded] = useState(false);
-  const [showFallback, setShowFallback] = useState(true);
+  const [loadingError, setLoadingError] = useState(null);
+  const initializationRef = useRef(false);
 
   useEffect(() => {
+    // Prevent double initialization in React StrictMode
+    if (initializationRef.current) return;
+    initializationRef.current = true;
+
     let isMounted = true;
     
-    const loadScript = (src, id) => {
+    const loadScript = (src, id, integrity = null) => {
       return new Promise((resolve, reject) => {
         // Check if script already exists
         if (document.getElementById(id)) {
@@ -30,10 +35,20 @@ export const VantaWavesBackground = ({
         const script = document.createElement('script');
         script.id = id;
         script.src = src;
-        script.async = false; // Load in order
+        script.async = false;
+        if (integrity) {
+          script.integrity = integrity;
+          script.crossOrigin = 'anonymous';
+        }
         
-        script.onload = () => resolve();
-        script.onerror = () => reject(new Error(`Failed to load ${src}`));
+        script.onload = () => {
+          console.log(`✅ ${id} loaded successfully`);
+          resolve();
+        };
+        script.onerror = () => {
+          console.error(`❌ Failed to load ${id} from ${src}`);
+          reject(new Error(`Failed to load ${id}`));
+        };
         
         document.head.appendChild(script);
       });
@@ -41,91 +56,131 @@ export const VantaWavesBackground = ({
 
     const initializeVanta = async () => {
       try {
-        console.log('🌊 Initializing Vanta Waves...');
+        console.log('🌊 Starting Vanta Waves initialization...');
         
-        // Load Three.js (official CDN from vantajs.com)
-        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js', 'threejs-vanta');
-        console.log('✅ Three.js loaded');
+        // Load Three.js first - using r128 which is more stable
+        await loadScript(
+          'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', 
+          'threejs-vanta'
+        );
         
-        // Small delay to ensure Three.js is ready
-        await new Promise(resolve => setTimeout(resolve, 200));
+        // Wait a bit for Three.js to be ready
+        await new Promise(resolve => setTimeout(resolve, 300));
         
-        // Check if Three.js loaded properly
+        // Verify Three.js loaded
         if (!window.THREE) {
-          throw new Error('Three.js not available');
+          throw new Error('THREE.js failed to load or initialize');
         }
+        console.log('✅ THREE.js version:', window.THREE.REVISION);
         
-        // Load Vanta Waves (official CDN from vantajs.com)
-        await loadScript('https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js', 'vanta-waves-effect');
-        console.log('✅ Vanta Waves loaded');
+        // Load Vanta Waves - using a more reliable CDN
+        await loadScript(
+          'https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.waves.min.js', 
+          'vanta-waves'
+        );
         
-        // Another small delay
-        await new Promise(resolve => setTimeout(resolve, 200));
+        // Wait for Vanta to be ready
+        await new Promise(resolve => setTimeout(resolve, 300));
         
-        // Check if Vanta loaded properly
+        // Verify Vanta loaded
         if (!window.VANTA || !window.VANTA.WAVES) {
-          throw new Error('Vanta WAVES not available');
+          throw new Error('VANTA.WAVES failed to load');
         }
+        console.log('✅ Vanta.js loaded successfully');
         
-        // Initialize Vanta effect only if component is still mounted
-        if (isMounted && vantaRef.current) {
-          console.log('🎯 Initializing Vanta effect on element:', vantaRef.current);
-          
-          // Clean up any existing effect
-          if (vantaEffect.current) {
+        // Double-check the element is ready
+        if (!isMounted || !vantaRef.current) {
+          console.warn('⚠️ Component unmounted or element not ready');
+          return;
+        }
+
+        // Clean up any existing effect
+        if (vantaEffect.current) {
+          try {
             vantaEffect.current.destroy();
-            vantaEffect.current = null;
+          } catch (e) {
+            console.warn('Previous effect cleanup failed:', e);
           }
+          vantaEffect.current = null;
+        }
 
-          // Create the Vanta effect with the exact parameters from official docs
-          vantaEffect.current = window.VANTA.WAVES({
-            el: vantaRef.current,
-            THREE: window.THREE, // Pass THREE explicitly
-            mouseControls: true,
-            touchControls: true,
-            gyroControls: false,
-            minHeight: 200.00,
-            minWidth: 200.00,
-            scale: 1.00,
-            scaleMobile: 1.00,
-            color: color,
-            shininess: shininess,
-            waveHeight: waveHeight,
-            waveSpeed: waveSpeed,
-            zoom: zoom
-          });
-
-          if (vantaEffect.current) {
-            console.log('🎉 Vanta effect created successfully!');
-            setIsVantaLoaded(true);
-            setShowFallback(false);
+        console.log('🎯 Initializing Vanta effect...');
+        
+        // Initialize Vanta with error handling
+        vantaEffect.current = window.VANTA.WAVES({
+          el: vantaRef.current,
+          THREE: window.THREE,
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          minHeight: 200.00,
+          minWidth: 200.00,
+          scale: 1.00,
+          scaleMobile: 1.00,
+          color: color,
+          shininess: shininess,
+          waveHeight: waveHeight,
+          waveSpeed: waveSpeed,
+          zoom: zoom,
+          // Additional stability options
+          forceAnimate: true,
+          camera: {
+            fov: 30,
+            near: 0.1,
+            far: 1000
           }
+        });
+
+        if (vantaEffect.current && isMounted) {
+          console.log('🎉 Vanta effect initialized successfully!');
+          setIsVantaLoaded(true);
+          setLoadingError(null);
+        } else {
+          throw new Error('Vanta effect creation returned null');
         }
         
       } catch (error) {
-        console.error('❌ Vanta initialization failed:', error);
+        console.error('❌ Vanta initialization error:', error);
+        setLoadingError(error.message);
         setIsVantaLoaded(false);
-        setShowFallback(true);
       }
     };
 
-    // Start initialization
-    initializeVanta();
+    // Add a small delay to ensure DOM is ready
+    const timeoutId = setTimeout(() => {
+      if (isMounted && vantaRef.current) {
+        initializeVanta();
+      }
+    }, 100);
 
     // Cleanup function
     return () => {
       isMounted = false;
+      clearTimeout(timeoutId);
+      
       if (vantaEffect.current) {
         try {
+          console.log('🧹 Cleaning up Vanta effect...');
           vantaEffect.current.destroy();
           vantaEffect.current = null;
-          console.log('🧹 Vanta effect cleaned up');
         } catch (e) {
           console.warn('Cleanup error:', e);
         }
       }
     };
-  }, [color, shininess, waveHeight, waveSpeed, zoom]);
+  }, []); // Empty dependency array - only run once
+
+  // Handle window resize
+  useEffect(() => {
+    const handleResize = () => {
+      if (vantaEffect.current && vantaEffect.current.resize) {
+        vantaEffect.current.resize();
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <div
@@ -141,73 +196,109 @@ export const VantaWavesBackground = ({
         {children}
       </div>
       
-      {/* Fallback background - shows when Vanta isn't loaded */}
-      {showFallback && (
-        <div 
-          className="absolute inset-0 z-0"
-          style={{
-            background: `
-              radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.4) 0%, transparent 50%),
-              radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.3) 0%, transparent 50%),
-              radial-gradient(circle at 40% 40%, rgba(44, 182, 125, 0.3) 0%, transparent 50%),
-              linear-gradient(135deg, 
-                #0f0f23 0%, 
-                #1a1a2e 25%,
-                #16213e 50%, 
-                #0f3460 75%,
-                #533483 100%
-              )
-            `
-          }}
-        />
-      )}
-
-      {/* Animated overlay for fallback */}
-      {showFallback && (
-        <>
+      {/* Enhanced Fallback Background */}
+      {!isVantaLoaded && (
+        <div className="absolute inset-0 z-0">
+          {/* Primary background gradient */}
           <div 
-            className="absolute inset-0 opacity-30 z-1"
+            className="absolute inset-0"
             style={{
               background: `
-                radial-gradient(ellipse 1000px 500px at 50% 100%, rgba(120, 119, 198, 0.2) 0%, transparent 70%),
-                radial-gradient(ellipse 800px 400px at 0% 50%, rgba(255, 107, 107, 0.15) 0%, transparent 70%)
-              `,
-              animation: 'waveFloat 8s ease-in-out infinite alternate'
+                linear-gradient(135deg, 
+                  #0f0f23 0%, 
+                  #1a1a2e 25%,
+                  #16213e 50%, 
+                  #0f3460 75%,
+                  #533483 100%
+                )
+              `
             }}
           />
           
-          {/* Moving particles effect */}
-          <div className="absolute inset-0 z-2">
-            <div className="absolute w-2 h-2 bg-purple-400/30 rounded-full animate-ping" style={{top: '20%', left: '10%', animationDelay: '0s'}} />
-            <div className="absolute w-1 h-1 bg-blue-400/40 rounded-full animate-ping" style={{top: '60%', left: '80%', animationDelay: '2s'}} />
-            <div className="absolute w-1.5 h-1.5 bg-pink-400/30 rounded-full animate-ping" style={{top: '40%', left: '60%', animationDelay: '4s'}} />
-            <div className="absolute w-1 h-1 bg-purple-400/40 rounded-full animate-ping" style={{top: '80%', left: '30%', animationDelay: '6s'}} />
+          {/* Animated wave-like gradients */}
+          <div 
+            className="absolute inset-0 opacity-60"
+            style={{
+              background: `
+                radial-gradient(ellipse 1400px 700px at 50% 120%, rgba(120, 119, 198, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse 1200px 600px at 20% 80%, rgba(255, 107, 107, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse 1000px 500px at 80% 20%, rgba(44, 182, 125, 0.25) 0%, transparent 50%)
+              `,
+              animation: 'waveAnimation 15s ease-in-out infinite alternate'
+            }}
+          />
+          
+          {/* Moving overlay for wave effect */}
+          <div 
+            className="absolute inset-0 opacity-40"
+            style={{
+              background: `
+                radial-gradient(circle at 30% 60%, rgba(147, 51, 234, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 70% 40%, rgba(59, 130, 246, 0.3) 0%, transparent 40%)
+              `,
+              animation: 'floatAnimation 20s ease-in-out infinite alternate-reverse'
+            }}
+          />
+          
+          {/* Animated particles */}
+          <div className="absolute inset-0">
+            <div className="absolute w-2 h-2 bg-purple-400/40 rounded-full animate-pulse" 
+                 style={{top: '15%', left: '10%', animationDelay: '0s', animationDuration: '3s'}} />
+            <div className="absolute w-1 h-1 bg-blue-400/50 rounded-full animate-pulse" 
+                 style={{top: '70%', left: '85%', animationDelay: '1s', animationDuration: '4s'}} />
+            <div className="absolute w-1.5 h-1.5 bg-pink-400/35 rounded-full animate-pulse" 
+                 style={{top: '30%', left: '70%', animationDelay: '2s', animationDuration: '5s'}} />
+            <div className="absolute w-1 h-1 bg-purple-300/45 rounded-full animate-pulse" 
+                 style={{top: '85%', left: '25%', animationDelay: '3s', animationDuration: '3.5s'}} />
+            <div className="absolute w-2 h-2 bg-cyan-400/30 rounded-full animate-pulse" 
+                 style={{top: '50%', left: '50%', animationDelay: '4s', animationDuration: '6s'}} />
           </div>
-        </>
+        </div>
       )}
 
-      {/* Debug info (only in development) */}
+      {/* Error message for development */}
+      {loadingError && process.env.NODE_ENV === 'development' && (
+        <div className="absolute top-4 right-4 bg-red-900/80 text-red-200 p-3 rounded-lg text-sm z-50 max-w-sm">
+          <div className="font-semibold mb-1">Vanta Loading Error:</div>
+          <div className="text-xs opacity-90">{loadingError}</div>
+        </div>
+      )}
+
+      {/* Debug info */}
       {process.env.NODE_ENV === 'development' && (
-        <div className="absolute top-4 left-4 bg-black/50 text-white p-2 rounded text-xs z-50">
-          <div>Vanta: {isVantaLoaded ? '✅ Loaded' : '❌ Failed'}</div>
-          <div>THREE: {typeof window !== 'undefined' && window.THREE ? '✅' : '❌'}</div>
+        <div className="absolute top-4 left-4 bg-black/70 text-white p-3 rounded-lg text-xs z-50 space-y-1">
+          <div>Vanta: {isVantaLoaded ? '✅ Active' : '❌ Fallback'}</div>
+          <div>THREE: {typeof window !== 'undefined' && window.THREE ? `✅ r${window.THREE.REVISION}` : '❌'}</div>
           <div>VANTA.WAVES: {typeof window !== 'undefined' && window.VANTA?.WAVES ? '✅' : '❌'}</div>
+          {loadingError && <div className="text-red-400">Error: {loadingError}</div>}
         </div>
       )}
 
       <style jsx>{`
-        @keyframes waveFloat {
+        @keyframes waveAnimation {
           0% {
-            transform: translateY(0px) scale(1);
-            opacity: 0.3;
+            transform: translateY(0px) scale(1) rotate(0deg);
           }
           50% {
-            transform: translateY(-30px) scale(1.05);
-            opacity: 0.5;
+            transform: translateY(-40px) scale(1.08) rotate(2deg);
           }
           100% {
-            transform: translateY(0px) scale(1);
-            opacity: 0.3;
+            transform: translateY(0px) scale(1) rotate(0deg);
+          }
+        }
+
+        @keyframes floatAnimation {
+          0% {
+            transform: translateX(0px) translateY(0px) scale(1);
+          }
+          33% {
+            transform: translateX(-30px) translateY(-20px) scale(1.05);
+          }
+          66% {
+            transform: translateX(30px) translateY(-35px) scale(0.95);
+          }
+          100% {
+            transform: translateX(0px) translateY(0px) scale(1);
           }
         }
       `}</style>
@@ -215,7 +306,7 @@ export const VantaWavesBackground = ({
   );
 };
 
-// Simple alternative component without Vanta for troubleshooting
+// Simplified version that always works
 export const SimpleWavesBackground = ({ className, children, ...props }) => {
   return (
     <div
@@ -230,49 +321,53 @@ export const SimpleWavesBackground = ({ className, children, ...props }) => {
         {children}
       </div>
       
-      {/* Pure CSS animated background */}
-      <div 
-        className="absolute inset-0 z-0"
-        style={{
-          background: `
-            radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.4) 0%, transparent 50%),
-            radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.3) 0%, transparent 50%),
-            radial-gradient(circle at 40% 40%, rgba(44, 182, 125, 0.3) 0%, transparent 50%),
-            linear-gradient(135deg, 
-              #0f0f23 0%, 
-              #1a1a2e 25%,
-              #16213e 50%, 
-              #0f3460 75%,
-              #533483 100%
-            )
-          `
-        }}
-      />
-
-      <div 
-        className="absolute inset-0 opacity-40 z-1"
-        style={{
-          background: `
-            radial-gradient(ellipse 1200px 600px at 50% 100%, rgba(120, 119, 198, 0.3) 0%, transparent 70%),
-            radial-gradient(ellipse 1000px 500px at 0% 50%, rgba(255, 107, 107, 0.2) 0%, transparent 70%)
-          `,
-          animation: 'gentleWave 12s ease-in-out infinite alternate'
-        }}
-      />
+      {/* Guaranteed working background */}
+      <div className="absolute inset-0 z-0">
+        <div 
+          className="absolute inset-0"
+          style={{
+            background: `
+              linear-gradient(135deg, 
+                #0f0f23 0%, 
+                #1a1a2e 25%,
+                #16213e 50%, 
+                #0f3460 75%,
+                #533483 100%
+              )
+            `
+          }}
+        />
+        
+        <div 
+          className="absolute inset-0 opacity-70"
+          style={{
+            background: `
+              radial-gradient(ellipse 1200px 600px at 50% 100%, rgba(120, 119, 198, 0.4) 0%, transparent 60%),
+              radial-gradient(ellipse 1000px 500px at 0% 50%, rgba(255, 107, 107, 0.3) 0%, transparent 60%),
+              radial-gradient(ellipse 800px 400px at 100% 0%, rgba(44, 182, 125, 0.25) 0%, transparent 60%)
+            `,
+            animation: 'gentleWave 20s ease-in-out infinite alternate'
+          }}
+        />
+      </div>
       
       <style jsx>{`
         @keyframes gentleWave {
           0% {
             transform: translateX(0px) translateY(0px) scale(1);
+            opacity: 0.7;
           }
           33% {
             transform: translateX(-20px) translateY(-30px) scale(1.05);
+            opacity: 0.8;
           }
           66% {
             transform: translateX(20px) translateY(-20px) scale(0.98);
+            opacity: 0.6;
           }
           100% {
             transform: translateX(0px) translateY(0px) scale(1);
+            opacity: 0.7;
           }
         }
       `}</style>
@@ -280,7 +375,7 @@ export const SimpleWavesBackground = ({ className, children, ...props }) => {
   );
 };
 
-// Export different wave presets
+// Export wave presets
 export const WavePresets = {
   ocean: {
     color: 0x1a1a2e,
@@ -310,4 +405,93 @@ export const WavePresets = {
     shininess: 50,
     zoom: 0.9
   }
+};
+
+// Alternative: Fallback component that guarantees to work
+export const ReliableWavesBackground = ({ className, children, ...props }) => {
+  return (
+    <div
+      className={cn(
+        "relative min-h-screen w-full overflow-hidden",
+        className
+      )}
+      {...props}
+    >
+      {/* Content */}
+      <div className="relative z-10 w-full h-full">
+        {children}
+      </div>
+      
+      {/* Pure CSS animated background - always works */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+        {/* Wave layers */}
+        <div className="absolute inset-0 opacity-70">
+          <div 
+            className="absolute inset-0 bg-gradient-to-tr from-blue-600/30 via-transparent to-purple-600/30"
+            style={{
+              animation: 'wave1 15s ease-in-out infinite alternate',
+              borderRadius: '50%',
+              transform: 'scale(1.5) translateY(10%)'
+            }}
+          />
+          <div 
+            className="absolute inset-0 bg-gradient-to-bl from-indigo-600/25 via-transparent to-pink-600/25"
+            style={{
+              animation: 'wave2 20s ease-in-out infinite alternate-reverse',
+              borderRadius: '40%',
+              transform: 'scale(1.3) translateY(-10%)'
+            }}
+          />
+          <div 
+            className="absolute inset-0 bg-gradient-to-t from-cyan-600/20 via-transparent to-violet-600/20"
+            style={{
+              animation: 'wave3 25s ease-in-out infinite alternate',
+              borderRadius: '60%',
+              transform: 'scale(1.1)'
+            }}
+          />
+        </div>
+        
+        {/* Floating particles */}
+        <div className="absolute inset-0">
+          {[...Array(8)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute rounded-full bg-white/10"
+              style={{
+                width: `${Math.random() * 6 + 2}px`,
+                height: `${Math.random() * 6 + 2}px`,
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animation: `float ${5 + Math.random() * 5}s ease-in-out infinite alternate`,
+                animationDelay: `${Math.random() * 5}s`
+              }}
+            />
+          ))}
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes wave1 {
+          0%, 100% { transform: scale(1.5) translateY(10%) rotate(0deg); }
+          50% { transform: scale(1.7) translateY(-5%) rotate(5deg); }
+        }
+        
+        @keyframes wave2 {
+          0%, 100% { transform: scale(1.3) translateY(-10%) rotate(0deg); }
+          50% { transform: scale(1.5) translateY(5%) rotate(-3deg); }
+        }
+        
+        @keyframes wave3 {
+          0%, 100% { transform: scale(1.1) rotate(0deg); }
+          50% { transform: scale(1.3) rotate(2deg); }
+        }
+        
+        @keyframes float {
+          0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.3; }
+          50% { transform: translateY(-20px) translateX(10px); opacity: 0.7; }
+        }
+      `}</style>
+    </div>
+  );
 };
