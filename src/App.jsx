@@ -4,7 +4,7 @@ import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import LoginPage from "@/pages/Login";
 import SignupPage from "@/pages/Signup";
-import {VantaWavesBackground } from "@/components/UI/VantaWavesBackground";
+import { VantaWavesBackground } from "@/components/UI/VantaWavesBackground";
 
 function HomePage() {
   return (
@@ -17,7 +17,7 @@ function HomePage() {
 
 export default function App() {
   return (
-    <div style={{ position: 'relative', minHeight: '100vh', overflow: 'hidden' }}>
+    <div className="relative min-h-screen">
       {/* Vanta Waves Background - Fixed positioning */}
       <VantaWavesBackground 
         style={{ 
@@ -28,23 +28,23 @@ export default function App() {
           height: '100vh', 
           zIndex: -1 
         }}
-        // Customize the waves effect - CHANGED TO BLACK
         waveHeight={25}
         waveSpeed={1.2}
-        color={0x000000}  // Changed from 0x1a1a2e to 0x000000 (black)
+        color={0x000000}
         shininess={40}
         zoom={0.75}
-        
       />
       
-      {/* App Content */}
-      <Router>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/signup" element={<SignupPage />} />
-        </Routes>
-      </Router>
+      {/* App Content - Ensure full coverage */}
+      <div className="relative z-10 min-h-screen">
+        <Router>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/signup" element={<SignupPage />} />
+          </Routes>
+        </Router>
+      </div>
     </div>
   );
 }
