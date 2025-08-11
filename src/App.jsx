@@ -4,10 +4,10 @@ import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import LoginPage from "@/pages/Login";
 import SignupPage from "@/pages/Signup";
-import { AuroraBackground } from "@/components/ui/AuroraBackground";
+import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
 function HomePage() {
   return (
-    
+
     <MainLayout>
       <Hero />
       <Features />
@@ -18,7 +18,7 @@ function HomePage() {
 export default function App() {
   return (
     <div style={{ position: 'relative', minHeight: '100vh', overflow: 'hidden' }}>
-      <AuroraBackground style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: -1 }} />
+      <AnimatedBackground style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: -1 }} />
       <Router>
         <Routes>
           <Route path="/" element={<HomePage />} />
