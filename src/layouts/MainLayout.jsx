@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ScrollProgress } from "@/components/ui/scroll-progress"; // adjust path if needed
+import { ScrollProgress } from "@/components/UI/scroll-progress"; // adjust path if needed
 
 export default function MainLayout({ children }) {
   return (
