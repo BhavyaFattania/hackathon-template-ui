@@ -28,11 +28,13 @@ export default function App() {
           height: '100vh', 
           zIndex: -1 
         }}
-        // Customize the waves effect
+        // Customize the waves effect - CHANGED TO BLACK
         waveHeight={25}
         waveSpeed={1.2}
-        color={0x1a1a2e}
+        color={0x000000}  // Changed from 0x1a1a2e to 0x000000 (black)
         shininess={40}
+        zoom={0.75}
+        
       />
       
       {/* App Content */}
