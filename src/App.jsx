@@ -141,9 +141,11 @@ const LoadingSpinner = () => (
 function HomePage() {
   return (
     <MainLayout>
-      <EnhancedHero />
-      <ScrollBasedVelocitySection />
-      <Features />
+      <div className="space-y-0">
+        <EnhancedHero />
+        <ScrollBasedVelocitySection />
+        <Features />
+      </div>
     </MainLayout>
   );
 }
