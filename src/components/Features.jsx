@@ -285,10 +285,7 @@ export default function Features() {
   return (
     <section id="features" className="relative w-full py-20 overflow-hidden">
       {/* Background Effects */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-purple-900/5 to-black" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/20 via-transparent to-transparent" />
-      </div>
+      
       
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4">
@@ -300,8 +297,8 @@ export default function Features() {
             </svg>
             <span className="text-purple-300 text-sm font-semibold">Powerful Features</span>
           </div>
-          
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-purple-200 to-blue-200 bg-clip-text text-transparent">
+
+          <h2 className="text-4xl md:text-5xl lg:text-6xl p-4 font-bold mb-6 bg-gradient-to-r from-white via-purple-200 to-blue-200 bg-clip-text text-transparent">
             Everything You Need
           </h2>
           
@@ -312,7 +309,7 @@ export default function Features() {
         </div>
 
         {/* Bento Grid */}
-        <BentoGrid className="max-w-6xl mx-auto">
+        <BentoGrid className="max-w-6xl max-h-max mx-auto">
           {items.map((item, i) => (
             <BentoGridItem
               key={i}

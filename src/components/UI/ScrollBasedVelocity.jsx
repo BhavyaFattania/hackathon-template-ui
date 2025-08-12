@@ -105,7 +105,7 @@ const ScrollBasedVelocitySection = () => {
                             text={technologies1.join(" • ")}
                             default_velocity={0.1}
                             reverse={false}
-                            className="text-3xl md:text-4xl lg:text-5xl font-bold text-white/8 hover:text-white/15 transition-colors duration-700 select-none"
+                            className="text-3xl md:text-4xl lg:text-5xl font-bold text-white/8 hover:text-white/15 transition-colors duration-700 select-all"
                         />
                     </div>
 
@@ -115,7 +115,7 @@ const ScrollBasedVelocitySection = () => {
                             text={technologies2.join(" • ")}
                             default_velocity={0.6}
                             reverse={true}
-                            className="text-2xl md:text-3xl lg:text-3xl font-bold text-purple-500/10 hover:text-purple-500/20 transition-colors duration-700 select-none"
+                            className="text-2xl md:text-3xl lg:text-3xl font-bold text-purple-900 hover:text-white transition-colors duration-700 select-none"
                         />
                     </div>
                 </div>
