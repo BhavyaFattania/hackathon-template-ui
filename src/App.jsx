@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout";
 import Features from "@/components/Features";
 import GlobalAnimatedBackground from "@/components/GlobalAnimatedBackground";
+import ScrollBasedVelocitySection from "@/components/UI/ScrollBasedVelocity";
 
 // Lazy load components for better performance
 const LoginPage = lazy(() => import("@/pages/Login"));
@@ -148,6 +149,7 @@ function HomePage() {
   return (
     <MainLayout>
       <EnhancedHero />
+      <ScrollBasedVelocitySection />
       <Features />
     </MainLayout>
   );
