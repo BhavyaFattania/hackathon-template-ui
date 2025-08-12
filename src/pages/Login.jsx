@@ -5,7 +5,19 @@ import Footer from "@/components/Footer";
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-transparent">
+      <div className="fixed inset-0 bg-transparent">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-black to-purple-900/20" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/30 via-transparent to-transparent" />
+        
+        {/* Animated particles */}
+        <div className="absolute inset-0 overflow-hidden bg-transparent">
+          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-blue-400/30 rounded-full animate-pulse"></div>
+          <div className="absolute top-3/4 right-1/4 w-1 h-1 bg-purple-400/40 rounded-full animate-pulse delay-1000"></div>
+          <div className="absolute top-1/2 right-1/3 w-1.5 h-1.5 bg-cyan-400/20 rounded-full animate-pulse delay-500"></div>
+          <div className="absolute top-1/3 left-2/3 w-1 h-1 bg-blue-300/30 rounded-full animate-pulse delay-700"></div>
+        </div>
+      </div>
       {/* Navigation */}
       <div className="w-full pt-6">
         <Navbar />
@@ -15,10 +27,11 @@ export default function LoginPage() {
       <div className="flex-1 flex items-center justify-center px-4 py-20 ">
         <div className="w-full max-w-md">
           <MagicCard
-            className="p-8 shadow-2xl border-white/20 hover:shadow-purplse-500/25 transition-all duration-500"
-            gradientSize={250}
-            gradientColor="#8b5cf6"
-            gradientOpacity={0.15}
+            className="p-8 shadow-2xl bg-transparent border border-white/10 backdrop-blur-xl hover:shadow-purple-500/25 transition-all duration-500"
+              gradientSize={3000}
+              gradientColor="#3b82f6"
+              gradientOpacity={0.2}
+          
           >
             {/* Header */}
             <div className="text-center mb-8">
@@ -27,10 +40,10 @@ export default function LoginPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
               </div>
-              <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+              <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-white via-blue-200 to-purple-200 bg-clip-text text-transparent">
                 Welcome Back
               </h2>
-              <p className="text-gray-500 dark:text-gray-400">
+              <p className="text-gray-500">
                 Sign in to your account to continue
               </p>
             </div>
@@ -51,7 +64,7 @@ export default function LoginPage() {
                   <input
                     type="email"
                     placeholder="Enter your email"
-                    className="w-full pl-10 pr-4 py-3 bg-white/50 dark:bg-black/30 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200 backdrop-blur-sm"
+                    className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 backdrop-blur-sm text-white placeholder-gray-500 hover:border-white/20"
                   />
                 </div>
               </div>
@@ -70,7 +83,7 @@ export default function LoginPage() {
                   <input
                     type="password"
                     placeholder="Enter your password"
-                    className="w-full pl-10 pr-4 py-3 bg-white/50 dark:bg-black/30 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200 backdrop-blur-sm"
+                    className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 backdrop-blur-sm text-white placeholder-gray-500 hover:border-white/20"
                   />
                 </div>
               </div>
