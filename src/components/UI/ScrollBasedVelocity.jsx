@@ -115,7 +115,7 @@ const ScrollBasedVelocitySection = () => {
                             text={technologies2.join(" • ")}
                             default_velocity={0.6}
                             reverse={true}
-                            className="text-2xl md:text-3xl lg:text-3xl font-bold text-purple-900 hover:text-white transition-colors duration-700 select-none"
+                            className="text-2xl md:text-3xl lg:text-3xl font-bold text-purple-900 hover:text-purple-500 transition-colors duration-700 select-none"
                         />
                     </div>
                 </div>
