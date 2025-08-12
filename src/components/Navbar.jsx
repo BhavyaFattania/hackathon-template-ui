@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-
+import { CoolMode } from "./magicui/cool-mode";
 // Enhanced navbar button component
 const NavbarButton = ({ children, variant = "primary", className, ...props }) => {
   const baseStyles = "px-6 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 active:scale-95";
@@ -83,6 +83,7 @@ export default function Navbar() {
               Unicron
             </span>
           </Link>
+          
 
           {/* Navigation Links */}
           <div className="flex items-center space-x-12">
