@@ -22,13 +22,15 @@ export const BentoGridItem = ({ className, title, description, header, icon }) =
   return (
     <div className={cn("relative", className)}>
       <CardContainer className="inter-var w-full h-full py-8" containerClassName="py-0">
-        <CardBody
-  className="group/bento shadow-input row-span-1 flex flex-col justify-between space-y-6 rounded-xl 
-  border border-white/10 
-  bg-black/40 backdrop-blur-sm p-8 
-  transition-all duration-500 
-  hover:bg-black hover:shadow-[0_0_25px_rgba(0,0,0,0.7)] hover:border-purple-500/40 
-  w-full h-full min-h-[26rem] relative overflow-visible z-30"
+<CardBody
+  className={cn(
+    "group/bento shadow-input row-span-1 flex flex-col justify-between space-y-6 rounded-xl",
+    "border border-white/10",
+    "bg-black/40 backdrop-blur-sm p-8",
+    "transition-all duration-500",
+    "hover:bg-black hover:shadow-[0_0_25px_rgba(0,0,0,0.7)] hover:border-purple-500/40",
+    "w-full h-full min-h-[26rem] relative overflow-visible z-30"
+  )}
 >
 
           {/* Animated background glow on hover */}
@@ -277,7 +279,7 @@ const SkeletonFive = () => {
 const items = [
   {
     title: "AI Content Generation",
-    description: "Experience the power of AI in generating, high-quality content .",
+    description: "Experience the power of AI in generating high-quality content.",
     header: <SkeletonOne />,
     className: "md:col-span-1 ",
     icon: <svg className="h-6 w-6 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
@@ -304,7 +306,7 @@ const items = [
   },
   {
     title: "Advanced Sentiment Analysis",
-    description: "Understand the sentiment and emotional tone of your text with precise AI analysis. Get detailed insights into positive, negative, and neutral sentiments with confidence scores and recommendations for improvement.",
+    className: "md:col-span-2",
     header: <SkeletonFour />,
     className: "md:col-span-2 py-20",
     icon: <svg className="h-6 w-6 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
