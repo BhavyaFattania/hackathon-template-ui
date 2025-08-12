@@ -1,6 +1,6 @@
 import React from "react";
 import { BentoGrid, BentoGridItem } from "@/components/UI/bento-grid";
-
+import { AnimatedGradientText } from "@/components/magicui/animated-gradient-text.jsx"
 export default function Features() {
   const items = [
     {
@@ -104,9 +104,11 @@ export default function Features() {
       <div className="max-w-7xl mx-auto px-4">
         {/* Header */}
     <div className="text-center mb-16">
+          
   <h2 className="text-5xl md:text-6xl font-bold mb-8 pb-2 bg-gradient-to-r from-purple-600 via-blue-600 to-purple-600 bg-clip-text text-transparent">
     Everything You Need for Your Next Hackathon
   </h2>
+  
   <p className="text-neutral-600 dark:text-neutral-400 text-xl leading-relaxed max-w-3xl mx-auto">
     Pre-built components and layouts to help you focus on building your core features instead of starting from scratch. Ship faster, iterate quicker.
   </p>
