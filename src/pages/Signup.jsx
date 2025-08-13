@@ -1,29 +1,37 @@
+import React from "react";
 import { Link } from "react-router-dom";
 import { MagicCard } from "@/components/UI/magic-card";
 import MainLayout from "@/layouts/MainLayout";
 
 export default function SignupPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-transparent">
+    <div className="min-h-screen flex flex-col bg-black">
       {/* Background Effects */}
-      <div className="fixed inset-0 bg-transparent">
+      <div className="fixed inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-black to-purple-900/20" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/30 via-transparent to-transparent" />
         
         {/* Animated particles */}
-        <div className="absolute inset-0 overflow-hidden bg-transparent">
-          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-blue-400/30 rounded-full animate-pulse"></div>
-          <div className="absolute top-3/4 right-1/4 w-1 h-1 bg-purple-400/40 rounded-full animate-pulse delay-1000"></div>
-          <div className="absolute top-1/2 right-1/3 w-1.5 h-1.5 bg-cyan-400/20 rounded-full animate-pulse delay-500"></div>
-          <div className="absolute top-1/3 left-2/3 w-1 h-1 bg-blue-300/30 rounded-full animate-pulse delay-700"></div>
+        <div className="absolute inset-0 overflow-hidden">
+          {[...Array(4)].map((_, i) => (
+            <div 
+              key={i}
+              className={`absolute w-${i % 2 === 0 ? '2' : '1'} h-${i % 2 === 0 ? '2' : '1'} bg-blue-400/30 rounded-full animate-pulse`}
+              style={{
+                top: `${25 + i * 20}%`,
+                left: `${25 + i * 15}%`,
+                animationDelay: `${i * 250}ms`
+              }}
+            />
+          ))}
         </div>
       </div>
 
       <MainLayout>
-        <section className="w-full py-20 flex items-center justify-center min-h-screen relative z-10">
-          <div className="w-full max-w-md px-4">
+        <div className="flex-1 flex items-center justify-center px-4 py-20 relative z-10">
+          <div className="w-full max-w-md">
             <MagicCard
-              className="p-8 shadow-2xl bg-transparent border border-white/10 backdrop-blur-xl hover:shadow-purple-500/25 transition-all duration-500"
+              className="p-8 shadow-2xl bg-black/40 border border-white/10 backdrop-blur-xl hover:shadow-purple-500/25 transition-all duration-500"
               gradientSize={3000}
               gradientColor="#3b82f6"
               gradientOpacity={0.2}
@@ -151,7 +159,7 @@ export default function SignupPage() {
                 {/* Signup Button */}
                 <button
                   type="submit"
-                  className="group relative w-full flex justify-center py-3 px-4 border border-transparent rounded-lg text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 focus:ring-offset-black transition-all duration-300 font-semibold shadow-lg hover:shadow-xl hover:shadow-blue-500/25 transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="group relative w-full flex justify-center py-3 px-4 border border-transparent rounded-lg text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 focus:ring-offset-black transition-all duration-300 font-semibold shadow-lg hover:shadow-xl hover:shadow-blue-500/25 transform hover:scale-[1.02] active:scale-[0.98] overflow-hidden"
                 >
                   <span className="absolute left-0 inset-y-0 flex items-center pl-3">
                     <svg className="h-5 w-5 text-white group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -160,7 +168,7 @@ export default function SignupPage() {
                   </span>
                   Create Account
                   {/* Shimmer effect */}
-                  <div className="absolute inset-0 -top-1 -bottom-1 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 rounded-lg" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 rounded-lg" />
                 </button>
 
                 {/* Divider */}
@@ -214,7 +222,7 @@ export default function SignupPage() {
               </div>
             </MagicCard>
           </div>
-        </section>
+        </div>
       </MainLayout>
     </div>
   );
