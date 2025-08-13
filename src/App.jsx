@@ -5,7 +5,8 @@ import Features from "@/components/Features";
 import GlobalAnimatedBackground from "@/components/GlobalAnimatedBackground";
 import ScrollBasedVelocitySection from "@/components/UI/ScrollBasedVelocity";
 import { AnimatedGradientButton } from "@/components/animated-gradient-button";
-import EnhancedHeroWithLamp from "@/components/Hero"; // Import the new hero
+import EnhancedHeroWithLamp from "@/components/Hero"; // Import the enhanced hero
+import SmoothTransition from "@/components/SmoothTransition"; // Import smooth transition
 
 // Lazy load components for better performance
 const LoginPage = lazy(() => import("@/pages/Login"));
@@ -20,27 +21,41 @@ const LoadingSpinner = () => (
 
 function HomePage() {
   return (
-    <MainLayout>
-      <div className="space-y-0">
-        <EnhancedHeroWithLamp />
-        <ScrollBasedVelocitySection />
-        <Features />
-      </div>
-    </MainLayout>
+    <div className="relative">
+      {/* Hero Section - No MainLayout wrapper needed as it's full-screen */}
+      <EnhancedHeroWithLamp />
+      
+      {/* Smooth Transition */}
+      <SmoothTransition />
+      
+      {/* Main Content with Layout */}
+      <MainLayout>
+        <div className="space-y-0">
+          <ScrollBasedVelocitySection />
+          <Features />
+        </div>
+      </MainLayout>
+    </div>
   );
 }
 
 export default function App() {
   return (
     <div className="relative min-h-screen">
-      {/* Global Animated Background - Only for other sections */}
-      <GlobalAnimatedBackground />
+      {/* Global Animated Background - Only for non-hero sections */}
+      <div className="fixed inset-0 z-[-1]">
+        <GlobalAnimatedBackground />
+      </div>
 
       {/* Global Styles */}
       <style jsx global>{`
         @keyframes float {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-10px) rotate(180deg); }
+          0%, 100% { 
+            transform: translateY(0px) rotate(0deg); 
+          }
+          50% { 
+            transform: translateY(-10px) rotate(180deg); 
+          }
         }
         
         @keyframes fade-in-up {
@@ -58,6 +73,15 @@ export default function App() {
           from { opacity: 0; }
           to { opacity: 1; }
         }
+
+        @keyframes gradient-shift {
+          0%, 100% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
+        }
         
         .animate-float {
           animation: float 6s ease-in-out infinite;
@@ -70,6 +94,11 @@ export default function App() {
         .animate-fade-in-up {
           animation: fade-in-up 0.8s ease-out forwards;
           opacity: 0;
+        }
+
+        .animate-gradient {
+          background-size: 200% 200%;
+          animation: gradient-shift 4s ease infinite;
         }
         
         /* Performance optimizations */
@@ -91,8 +120,9 @@ export default function App() {
           .animate-pulse,
           .animate-float,
           .animate-fade-in,
-          .animate-fade-in-up {
-            animation: none;
+          .animate-fade-in-up,
+          .animate-gradient {
+            animation: none !important;
           }
           
           .transform {
@@ -111,10 +141,11 @@ export default function App() {
         }
         
         /* Enhanced focus states for accessibility */
-        button:focus,
-        a:focus {
+        button:focus-visible,
+        a:focus-visible {
           outline: 2px solid #8b5cf6;
           outline-offset: 2px;
+          border-radius: 8px;
         }
         
         /* High contrast mode support */
@@ -126,6 +157,28 @@ export default function App() {
           .border-white\/10 {
             border-color: rgba(255, 255, 255, 0.5);
           }
+
+          .bg-white\/5 {
+            background-color: rgba(255, 255, 255, 0.2);
+          }
+        }
+
+        /* Improved scrollbar styling */
+        ::-webkit-scrollbar {
+          width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+          background: rgba(0, 0, 0, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+          background: linear-gradient(45deg, #8b5cf6, #3b82f6);
+          border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+          background: linear-gradient(45deg, #7c3aed, #2563eb);
         }
       `}</style>
 
