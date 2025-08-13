@@ -11,12 +11,9 @@ export default function HomePage() {
     <div className="relative min-h-screen bg-black">
       {/* Hero Section - Full screen without MainLayout */}
       <Navbar />
-      <section className="relative p-10">
-        <EnhancedHeroWithLamp />
-      </section>
       
       {/* Smooth Transition between Hero and Content */}
-      <SmoothTransition />
+      
       
       {/* Main Content with Layout */}
       <MainLayout>
