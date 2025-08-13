@@ -4,7 +4,7 @@ import MainLayout from "@/layouts/MainLayout";
 import Features from "@/components/Features";
 import GlobalAnimatedBackground from "@/components/GlobalAnimatedBackground";
 import ScrollBasedVelocitySection from "@/components/UI/ScrollBasedVelocity";
-import Hero from "@/components/Hero";
+import { Hero } from "@/components/Hero";
 import LoadingSpinner from "@/components/UI/LoadingSpinner";
 import { Meteors } from '@/components/magicui/meteors';
 // Lazy load components for better performance

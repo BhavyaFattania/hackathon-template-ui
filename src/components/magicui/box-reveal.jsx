@@ -2,7 +2,7 @@
 import { motion, useAnimation, useInView } from "framer-motion";
 import { useEffect, useRef } from "react";
 
-export function BoxReveal({ children, boxColor = "#5046e6", duration = 0.5 }) {
+export function BoxReveal({ children, backgroundColor = "#5046e6", duration = 0.5 }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { amount: 0.3 });
   const controls = useAnimation();
@@ -26,16 +26,19 @@ export function BoxReveal({ children, boxColor = "#5046e6", duration = 0.5 }) {
       {/* Opaque Box Overlay */}
       <motion.div
         className="absolute inset-0 z-10"
-        style={{ backgroundColor: boxColor }}
+        style={{ 
+          background: backgroundColor,
+          borderRadius: "inherit"
+        }}
         variants={boxVariants}
-        transition={{ duration }}
+        transition={{ duration, ease: "easeInOut" }}
       />
 
       {/* Text */}
       <motion.div
         className="relative z-20"
         variants={textVariants}
-        transition={{ duration: 0.5, delay: duration - 0.1 }} // starts after box moves
+        transition={{ duration: 0.5, delay: duration - 0.1, ease: "easeOut" }}
       >
         {children}
       </motion.div>

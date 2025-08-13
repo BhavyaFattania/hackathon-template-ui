@@ -1,8 +1,14 @@
 import React from 'react';
 import { useTypingAnimation } from '@/hooks/useTypingAnimation';
 
-const TypingAnimation = ({ text, className = "", speed }) => {
-  const { displayedText, isComplete } = useTypingAnimation(text, speed);
+const TypingAnimation = ({ 
+  text, 
+  className = "", 
+  speed = 200, 
+  repeat = false,
+  repeatDelay = 2000 
+}) => {
+  const { displayedText, isComplete } = useTypingAnimation(text, speed, repeat, repeatDelay);
 
   return (
     <span className={className}>

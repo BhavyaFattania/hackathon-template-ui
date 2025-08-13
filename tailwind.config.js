@@ -73,7 +73,8 @@ export default {
   			gradient: 'gradient 8s linear infinite',
   			marquee: 'marquee var(--duration) infinite linear',
   			'marquee-vertical': 'marquee-vertical var(--duration) linear infinite',
-  			meteor: 'meteor 5s linear infinite'
+  			meteor: 'meteor 5s linear infinite',
+  			rippling: 'rippling var(--duration) ease-out'
   		},
   		keyframes: {
   			gradient: {
@@ -107,6 +108,15 @@ export default {
   				},
   				'100%': {
   					transform: 'rotate(var(--angle)) translateX(-500px)',
+  					opacity: '0'
+  				}
+  			},
+  			rippling: {
+  				'0%': {
+  					opacity: '1'
+  				},
+  				'100%': {
+  					transform: 'scale(2)',
   					opacity: '0'
   				}
   			}

@@ -1,4 +1,3 @@
-// src/components/magicui/AnimatedGradientButton.jsx
 import { cn } from "@/lib/utils";
 import { AnimatedGradientText } from "@/components/magicui/animated-gradient-text";
 import { ChevronRight } from "lucide-react";
@@ -7,12 +6,21 @@ export function AnimatedGradientButton({
   text = "Click Me",
   icon = <ChevronRight className="w-6 h-6" />,
   emoji = "🎉",
+  className = "",
+  onClick,
+  ...props
 }) {
   return (
     <div
-      className="group relative mx-auto flex items-center justify-center rounded-full px-6 py-3
-      shadow-[inset_0_-8px_10px_#8fdfff1f] transition-all duration-300 ease-out
-      hover:shadow-[inset_0_-5px_10px_#8fdfff3f] hover:scale-105 cursor-pointer select-none"
+      className={cn(
+        "group relative  flex items-center justify-center rounded-full px-6 py-3",
+        "shadow-[inset_0_-8px_10px_#8fdfff1f] transition-all duration-300 ease-out",
+        "hover:shadow-[inset_0_-5px_10px_#8fdfff3f] hover:scale-105 cursor-pointer select-none",
+        "border border-white/20 backdrop-blur-sm",
+        className
+      )}
+      onClick={onClick}
+      {...props}
     >
       {/* Gradient Border */}
       <span
