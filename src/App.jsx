@@ -5,7 +5,7 @@ import Features from "@/components/Features";
 import GlobalAnimatedBackground from "@/components/GlobalAnimatedBackground";
 import ScrollBasedVelocitySection from "@/components/UI/ScrollBasedVelocity";
 import Hero from "@/components/Hero";
-import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import LoadingSpinner from "@/components/UI/LoadingSpinner";
 
 // Lazy load components for better performance
 const LoginPage = lazy(() => import("@/pages/Login"));
