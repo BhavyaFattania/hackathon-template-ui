@@ -51,7 +51,7 @@ export const BentoGridItem = ({ className, title, description, header, icon }) =
           {/* Content with layered 3D effects - fixed spacing */}
           <div className="transition-all duration-300 group-hover/bento:translate-x-2 relative z-10 flex-none space-y-4">
             <CardItem
-              translateZ="100"
+              translateZ="300"
               rotateX={5}
               rotateY={5}
               className="flex items-start gap-4"
@@ -65,9 +65,9 @@ export const BentoGridItem = ({ className, title, description, header, icon }) =
             </CardItem>
 
             <CardItem
-              translateZ="80"
-              rotateX={1}
-              rotateY={1}
+              translateZ="200"
+              rotateX={3}
+              rotateY={3}
               className="font-sans text-base font-normal text-gray-300 group-hover/bento:text-gray-200 transition-colors duration-300 leading-relaxed pl-1"
             >
               {description}
