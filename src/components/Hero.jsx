@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { SparklesBackground } from '@/components/ui';
+import { SparklesBackground } from '@/components/UI/SparklesBackground';
 import { ANIMATION_DELAYS } from '@/constants';
 
 const Hero = () => {
