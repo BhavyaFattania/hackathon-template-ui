@@ -2,7 +2,8 @@ import React from "react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { CardBody, CardContainer, CardItem } from "@/components/UI/3d-card";
-
+import { TextReveal } from "@/components/magicui/text-reveal";
+import { BoxRevealTextBlock } from "@/components/BoxRevealText";
 // Enhanced BentoGrid with proper layout and spacing
 export const BentoGrid = ({ className, children }) => {
   return (
@@ -20,6 +21,7 @@ export const BentoGrid = ({ className, children }) => {
 // Enhanced BentoGridItem with more dramatic 3D effects
 export const BentoGridItem = ({ className, title, description, header, icon }) => {
   return (
+    
     <div className={cn("relative", className)}>
       <CardContainer className="inter-var w-full h-full py-8" containerClassName="py-0">
 <CardBody
@@ -306,9 +308,9 @@ const items = [
   },
   {
     title: "Advanced Sentiment Analysis",
-    className: "md:col-span-2",
     header: <SkeletonFour />,
-    className: "md:col-span-2 py-20",
+    className: "md:col-span-2",
+    description: "Analyze the sentiment of your content with AI to ensure it resonates with your audience.",
     icon: <svg className="h-6 w-6 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 100-2 1 1 0 000 2zm7-1a1 1 0 11-2 0 1 1 0 012 0zm-.464 5.535a1 1 0 10-1.415-1.414 3 3 0 01-4.242 0 1 1 0 00-1.415 1.414 5 5 0 007.072 0z" clipRule="evenodd" />
     </svg>
@@ -327,29 +329,27 @@ const items = [
 // Main Features Component
 export default function Features() {
   return (
-    <section id="features" className="relative w-full py-32 overflow-visible">
+    <section id="Features" className="relative w-full py-32 overflow-visible">
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 pb-20">
         {/* Section Header */}
-        <div className="text-center mb-20">
+        <div className="flex flex-col items-center justify-center text-center mb-20 w-full">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 backdrop-blur-sm mb-6">
             <svg className="w-5 h-5 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
               <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span className="text-purple-300 text-sm font-semibold">Powerful Features</span>
           </div>
-
-          <h2 className="text-4xl md:text-5xl lg:text-6xl p-4 font-bold mb-6 bg-gradient-to-r from-white via-purple-200 to-blue-200 bg-clip-text text-transparent">
-            Everything You Need
-          </h2>
-
-          <p className="max-w-3xl mx-auto text-lg md:text-xl text-gray-300 leading-relaxed">
-            Built with the latest technologies and AI-powered features to help you create
-            <span className="text-purple-300 font-semibold"> amazing projects</span> faster than ever before.
-          </p>
+          <BoxRevealTextBlock
+            heading="Everything You Need to Create"
+            paragraph={
+              <>
+                Built with the latest technologies and AI-powered features to help you create
+                <span className="text-purple-300 font-semibold layout"> amazing projects</span> faster than ever before.
+              </>
+            }
+          />
         </div>
-
-        {/* Enhanced Bento Grid with 3D Cards */}
         <BentoGrid className="max-w-6xl mx-auto">
           {items.map((item, i) => (
             <BentoGridItem

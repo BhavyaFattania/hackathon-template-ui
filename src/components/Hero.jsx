@@ -1,16 +1,23 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import  SparklesBackground  from '@/components/UI/SparklesBackground';
+import SparklesBackground from '@/components/UI/SparklesBackground';
 import { ANIMATION_DELAYS } from '@/constants';
+import { TypingAnimation } from './UI';
+import { Meteors } from '@/components/magicui/meteors';
+import { AnimatedGradientButton } from './animated-gradient-button';
+import { AnimatedHoverLinkButton } from './magicui/AnimatedHoverLinkButton';
 
 const Hero = () => {
   return (
+
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Sparkles Background */}
+
       <SparklesBackground />
-      
+
       {/* Hero Content */}
       <div className="relative z-10 text-center px-4 max-w-6xl mx-auto">
+
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -18,61 +25,47 @@ const Hero = () => {
           className="space-y-8"
         >
           {/* Main Heading */}
-          <motion.h1 
+          <motion.h1
             className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-tight"
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.2 }}
           >
+
             <span className="bg-gradient-to-r from-purple-400 via-pink-500 to-blue-500 bg-clip-text text-transparent">
               Hackathon
             </span>
             <br />
-            <span className="text-white">Template</span>
+            <TypingAnimation text="Template" speed={200} repeat={true} />
           </motion.h1>
 
           {/* Subtitle */}
-          <motion.p 
+          <motion.p
             className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            Build amazing projects with our modern, responsive, and feature-rich hackathon template. 
+            Build amazing projects with our modern, responsive, and feature-rich hackathon template.
             Get started quickly with pre-built components and animations.
           </motion.p>
 
           {/* CTA Buttons */}
-          <motion.div 
+          <motion.div
             className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-12"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            <a
-              href="#features"
-              className="group relative inline-flex items-center justify-center px-8 py-4 overflow-hidden rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 text-white font-semibold text-lg shadow-lg hover:shadow-2xl hover:shadow-purple-500/25 transform hover:scale-105 active:scale-95 transition-all duration-300"
-            >
-              <span className="relative z-10 flex items-center">
-                Get Started
-              </span>
-              <div className="absolute inset-0 -top-1 -bottom-1 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-              <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 opacity-0 group-hover:opacity-30 blur-xl transition-opacity duration-300" />
-            </a>
+            <AnimatedHoverLinkButton href="https://github.com">
+              Get Started
+            </AnimatedHoverLinkButton>
 
-            <a
-              href="/login"
-              className="group inline-flex items-center px-8 py-4 border-2 border-white/20 text-white rounded-xl hover:border-white/40 hover:bg-white/5 transition-all duration-300 font-semibold text-lg backdrop-blur-sm transform hover:scale-105 active:scale-95 relative overflow-hidden"
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <span className="relative z-10 flex items-center">
-                Sign In
-              </span>
-            </a>
+            <AnimatedGradientButton text="Try now" />
           </motion.div>
 
           {/* Tech Stack */}
-          <motion.div 
+          <motion.div
             className="mt-16"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -102,7 +95,7 @@ const Hero = () => {
       </div>
 
       {/* Scroll Indicator */}
-      <motion.div 
+      <motion.div
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -117,6 +110,7 @@ const Hero = () => {
         </div>
       </motion.div>
     </section>
+
   );
 };
 

@@ -6,7 +6,7 @@ import GlobalAnimatedBackground from "@/components/GlobalAnimatedBackground";
 import ScrollBasedVelocitySection from "@/components/UI/ScrollBasedVelocity";
 import Hero from "@/components/Hero";
 import LoadingSpinner from "@/components/UI/LoadingSpinner";
-
+import { Meteors } from '@/components/magicui/meteors';
 // Lazy load components for better performance
 const LoginPage = lazy(() => import("@/pages/Login"));
 const SignupPage = lazy(() => import("@/pages/Signup"));
@@ -15,6 +15,7 @@ function HomePage() {
   return (
     <MainLayout>
       <div className="space-y-0">
+        
         <Hero />
         <ScrollBasedVelocitySection />
         <Features />

@@ -18,10 +18,10 @@ export default {
   		}
   	},
   	extend: {
-       backgroundImage: {
-        'dot-black': 'radial-gradient(#000 1px, transparent 1px)',
-        'dot-white': 'radial-gradient(#fff 1px, transparent 1px)',
-      },
+  		backgroundImage: {
+  			'dot-black': 'radial-gradient(#000 1px, transparent 1px)',
+  			'dot-white': 'radial-gradient(#fff 1px, transparent 1px)'
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
@@ -72,7 +72,8 @@ export default {
   		animation: {
   			gradient: 'gradient 8s linear infinite',
   			marquee: 'marquee var(--duration) infinite linear',
-  			'marquee-vertical': 'marquee-vertical var(--duration) linear infinite'
+  			'marquee-vertical': 'marquee-vertical var(--duration) linear infinite',
+  			meteor: 'meteor 5s linear infinite'
   		},
   		keyframes: {
   			gradient: {
@@ -94,6 +95,19 @@ export default {
   				},
   				to: {
   					transform: 'translateY(calc(-100% - var(--gap)))'
+  				}
+  			},
+  			meteor: {
+  				'0%': {
+  					transform: 'rotate(var(--angle)) translateX(0)',
+  					opacity: '1'
+  				},
+  				'70%': {
+  					opacity: '1'
+  				},
+  				'100%': {
+  					transform: 'rotate(var(--angle)) translateX(-500px)',
+  					opacity: '0'
   				}
   			}
   		}
