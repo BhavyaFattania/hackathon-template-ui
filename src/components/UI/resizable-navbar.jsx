@@ -2,7 +2,7 @@
 import React, { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { IconMenu2, IconX } from "@tabler/icons-react";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { motion, useScroll, useMotionValueEvent } from "motion/react";
 
 export const ResizableNavbar = ({ items }) => {
   const ref = useRef(null);

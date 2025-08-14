@@ -16,7 +16,7 @@ export const HERO_CONFIG = {
   techStack: {
     title: "Built with modern technologies",
     items: [
-      { icon: "/react-original.svg", name: "React", alt: "React" },
+      { icon: "/src/assets/react-original.svg", name: "React", alt: "React" },
       { icon: "/vite.svg", name: "Vite", alt: "Vite" },
       { icon: "⚡", name: "Tailwind", isEmoji: true },
       { icon: "🎭", name: "Framer Motion", isEmoji: true }

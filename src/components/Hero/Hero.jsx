@@ -8,7 +8,7 @@ import TechStackItem from './TechStackItem';
 import ScrollIndicator from './ScrollIndicator';
 import { HERO_CONFIG, ANIMATION_CONFIG } from './constants';
 import { RippleButton } from '@/components/magicui/ripple-button';
-import { TextAnimate } from '@/components/magicui/text-animate';
+
 
 const Hero = () => {
     const { container: containerVariants, item: itemVariants } = ANIMATION_CONFIG;
@@ -42,14 +42,12 @@ const Hero = () => {
                 </motion.div>
 
                 {/* Subtitle */}
-                <TextAnimate animation="slideUp" by="word" duration={0.5}>
                 <motion.p
                     variants={itemVariants}
                     className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed mt-8"
                 >
                     {HERO_CONFIG.subtitle}
                 </motion.p>
-                </TextAnimate>
 
                 {/* CTA Buttons */}
                 <motion.div
