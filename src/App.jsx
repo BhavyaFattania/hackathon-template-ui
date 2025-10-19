@@ -5,8 +5,10 @@ import Features from "@/components/Features";
 import GlobalAnimatedBackground from "@/components/GlobalAnimatedBackground";
 import ScrollBasedVelocitySection from "@/components/UI/ScrollBasedVelocity";
 import { Hero } from "@/components/Hero";
+import { ScrollComponent } from "@/components/ScrollComponent";
 import LoadingSpinner from "@/components/UI/LoadingSpinner";
 import { Meteors } from '@/components/magicui/meteors';
+
 // Lazy load components for better performance
 const LoginPage = lazy(() => import("@/pages/Login"));
 const SignupPage = lazy(() => import("@/pages/Signup"));
@@ -19,6 +21,10 @@ function HomePage() {
         <Hero />
         <ScrollBasedVelocitySection />
         <Features />
+        {/* Scroll animation showcase - reduced gap */}
+        <div className="-mt-32">
+          <ScrollComponent />
+        </div>
       </div>
     </MainLayout>
   );

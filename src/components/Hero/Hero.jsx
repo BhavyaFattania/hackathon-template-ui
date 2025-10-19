@@ -75,24 +75,7 @@ const Hero = () => {
 
 
 
-                {/* Tech Stack */}
-                <motion.div
-                    variants={itemVariants}
-                    className="mt-16"
-                >
-                    <p className="text-gray-400 mb-6 text-lg">{HERO_CONFIG.techStack.title}</p>
-                    <div className="flex flex-wrap justify-center gap-8 opacity-60">
-                        {HERO_CONFIG.techStack.items.map((item, index) => (
-                            <TechStackItem
-                                key={index}
-                                icon={item.icon}
-                                name={item.name}
-                                alt={item.alt}
-                                isEmoji={item.isEmoji}
-                            />
-                        ))}
-                    </div>
-                </motion.div>
+                
             </motion.div>
 
             {/* Scroll Indicator */}

@@ -5,7 +5,7 @@ const TypingAnimation = ({
   text, 
   className = "", 
   speed = 200, 
-  repeat = false,
+  repeat = true,
   repeatDelay = 2000 
 }) => {
   const { displayedText, isComplete } = useTypingAnimation(text, speed, repeat, repeatDelay);
