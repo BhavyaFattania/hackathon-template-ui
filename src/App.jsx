@@ -8,6 +8,7 @@ import { Hero } from "@/components/Hero";
 import { ScrollComponent } from "@/components/ScrollComponent";
 import LoadingSpinner from "@/components/UI/LoadingSpinner";
 import { Meteors } from '@/components/magicui/meteors';
+import { Scroll } from 'lucide-react';
 
 // Lazy load components for better performance
 const LoginPage = lazy(() => import("@/pages/Login"));
@@ -22,9 +23,10 @@ function HomePage() {
         <ScrollBasedVelocitySection />
         <Features />
         {/* Scroll animation showcase - reduced gap */}
-        <div className="-mt-32">
-          <ScrollComponent />
+        <div className="mt-0">
+        <ScrollComponent />
         </div>
+        
       </div>
     </MainLayout>
   );

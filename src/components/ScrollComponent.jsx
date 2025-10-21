@@ -4,7 +4,7 @@ import { ContainerScroll } from "@/components/UI/container-scroll-animation";
 
 export function ScrollComponent() {
   return (
-    <div className="flex flex-col overflow-hidden">
+    <div className="flex flex-col overflow-hidden relative z-20">
       <ContainerScroll
         titleComponent={
           <>
@@ -14,7 +14,6 @@ export function ScrollComponent() {
                 Built for You
               </span>
             </h1>
-            
           </>
         }>
         <img
@@ -23,7 +22,7 @@ export function ScrollComponent() {
           height={720}
           width={1400}
           className="mx-auto rounded-2xl object-cover max-h-[42rem] md:max-h-[48rem] object-left-top shadow-2xl border border-white/10"
-          draggable={true}
+          draggable={false}
         />
       </ContainerScroll>
     </div>
