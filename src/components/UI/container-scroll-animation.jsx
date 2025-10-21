@@ -29,7 +29,7 @@ export const ContainerScroll = ({
   };
 
   const rotate = useTransform(scrollYProgress, [0.2, 0.5], [30, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], scaleDimensions());
+  const scale = useTransform(scrollYProgress, [0.5, 1], scaleDimensions());
   const translate = useTransform(scrollYProgress, [0, 0.5], [-50, 50]);
 
   return (

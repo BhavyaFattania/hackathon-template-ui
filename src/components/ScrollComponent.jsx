@@ -19,8 +19,8 @@ export function ScrollComponent() {
         <img
           src="/ui.png"
           alt="Software Interface"
-          height={720}
-          width={1400}
+          height={1600}
+          width={2560}
           className="mx-auto rounded-2xl object-cover max-h-[42rem] md:max-h-[48rem] object-left-top shadow-2xl border border-white/10"
           draggable={false}
         />
