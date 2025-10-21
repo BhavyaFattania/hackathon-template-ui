@@ -9,7 +9,7 @@ export const BentoGrid = ({ className, children }) => {
   return (
     <div
       className={cn(
-        "mx-auto grid max-w-7xl grid-cols-1 gap-8 md:auto-rows-[26rem] md:grid-cols-3 lg:gap-12",
+        "mx-auto grid max-w-7xl grid-cols-1 gap-8 md:auto-rows-[26rem] md:grid-cols-3 lg:gap-12 py-8",
         className
       )}
     >
@@ -21,9 +21,9 @@ export const BentoGrid = ({ className, children }) => {
 // Enhanced BentoGridItem with more dramatic 3D effects
 export const BentoGridItem = ({ className, title, description, header, icon }) => {
   return (
-    
-    <div className={cn("relative", className)}>
-      <CardContainer className="inter-var w-full h-full py-2" containerClassName="py-0">
+
+    <div className={cn("relative h-full", className)}>
+      <CardContainer className="inter-var w-full h-full" containerClassName="py-0 ">
 <CardBody
   className={cn(
     "group/bento shadow-input row-span-1 flex flex-col justify-between space-y-6 rounded-xl",
@@ -31,7 +31,7 @@ export const BentoGridItem = ({ className, title, description, header, icon }) =
     "bg-black/40 backdrop-blur-sm p-8",
     "transition-all duration-500",
     "hover:bg-black hover:shadow-[0_0_25px_rgba(0,0,0,0.7)] hover:border-purple-500/40",
-    "w-full h-full min-h-[26rem] relative overflow-visible z-30"
+    "w-full h-full min-h-[26rem] relative overflow-hidden z-30"
   )}
 >
 
@@ -309,7 +309,7 @@ const items = [
   {
     title: "Advanced Sentiment Analysis",
     header: <SkeletonFour />,
-    className: "md:col-span-2 md:row-span-2 pt-20",
+    className: "md:col-span-2 md:row-span-1 pt-20",
     description: "Analyze the sentiment of your content with AI to ensure it resonates with your audience.",
     icon: <svg className="h-6 w-6 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 100-2 1 1 0 000 2zm7-1a1 1 0 11-2 0 1 1 0 012 0zm-.464 5.535a1 1 0 10-1.415-1.414 3 3 0 01-4.242 0 1 1 0 00-1.415 1.414 5 5 0 007.072 0z" clipRule="evenodd" />
@@ -329,9 +329,9 @@ const items = [
 // Main Features Component
 export default function Features() {
   return (
-    <section id="Features" className="relative w-full py-12 pb-16 overflow-visible">
+    <section id="Features" className="relative w-full py-20 overflow-hidden">
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 pb-2">
+      <div className="relative z-10 max-w-7xl mx-auto px-4">
         {/* Section Header */}
         <div className="flex flex-col items-center justify-center text-center mb-20 w-full">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 backdrop-blur-sm mb-6">

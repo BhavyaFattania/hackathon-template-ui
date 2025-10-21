@@ -4,7 +4,7 @@ import { ContainerScroll } from "@/components/UI/container-scroll-animation";
 
 export function ScrollComponent() {
   return (
-    <div className="flex flex-col overflow-hidden relative z-20">
+    <div className="flex flex-col overflow-hidden relative z-20 py-20">
       <ContainerScroll
         titleComponent={
           <>
