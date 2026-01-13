@@ -9,7 +9,7 @@ import { ScrollComponent } from "@/components/ScrollComponent";
 import LoadingSpinner from "@/components/UI/LoadingSpinner";
 import { Meteors } from '@/components/magicui/meteors';
 import { Scroll } from 'lucide-react';
-
+import { VortexDemo } from '@/components/VortexDemo';
 // Lazy load components for better performance
 const LoginPage = lazy(() => import("@/pages/Login"));
 const SignupPage = lazy(() => import("@/pages/Signup"));
@@ -26,7 +26,7 @@ function HomePage() {
         <div className="mt-0">
         <ScrollComponent />
         </div>
-        
+        <VortexDemo />
       </div>
     </MainLayout>
   );

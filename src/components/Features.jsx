@@ -45,7 +45,7 @@ export const BentoGridItem = ({ className, title, description, header, icon }) =
             rotateY={5}
             className="w-full relative z-10 flex-1"
           >
-            <div className="transform group-hover/bento:scale-105 transition-transform duration-300 h-full">
+            <div className="transform group-hover/bento:scale-105 text-lg font-bold text-white transition-transform duration-300 h-full">
               {header}
             </div>
           </CardItem>
@@ -61,7 +61,7 @@ export const BentoGridItem = ({ className, title, description, header, icon }) =
               <div className="transform group-hover/bento:scale-110 group-hover/bento:rotate-12 transition-all duration-300 p-3 rounded-lg bg-white/10 backdrop-blur-sm flex-shrink-0">
                 {icon}
               </div>
-              <div className="font-sans font-bold text-white text-xl group-hover/bento:text-purple-100 transition-colors duration-300 leading-tight">
+              <div className="font-sans font-bold text-white  group-hover/bento:text-purple-100 transition-colors duration-300 leading-tight">
                 {title}
               </div>
             </CardItem>
@@ -322,7 +322,7 @@ const items = [
     className: "md:col-span-1",
     icon: <svg className="h-6 w-6 text-indigo-400" fill="currentColor" viewBox="0 0 20 20">
       <path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
-    </svg>
+    </svg>  
   },
 ];
 
@@ -331,7 +331,7 @@ export default function Features() {
   return (
     <section id="Features" className="relative w-full py-20 overflow-hidden">
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 text-xl">
         {/* Section Header */}
         <div className="flex flex-col items-center justify-center text-center mb-20 w-full">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 backdrop-blur-sm mb-6">

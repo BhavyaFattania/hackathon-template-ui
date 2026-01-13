@@ -88,7 +88,7 @@ const ScrollBasedVelocitySection = () => {
     ];
 
     return (
-        <section className="relative w-full py-8 bg-transparent overflow-hidden">
+        <section className="relative w-full py-10 bg-transparent overflow-hidden ">
             {/* Subtle background effects */}
             <div className="absolute inset-0">
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-purple-900/3 to-transparent" />
@@ -113,7 +113,7 @@ const ScrollBasedVelocitySection = () => {
                     <div className="w-full py-0">
                         <VelocityScroll
                             text={technologies2.join(" • ")}
-                            default_velocity={0.6}
+                            default_velocity={0.1}
                             reverse={true}
                             className="text-2xl md:text-3xl lg:text-3xl font-bold text-purple-900 hover:text-purple-500 transition-colors duration-700 select-none"
                         />
