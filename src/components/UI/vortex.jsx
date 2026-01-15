@@ -59,7 +59,7 @@ export const Vortex = (props) => {
     // simplex = new SimplexNoise();
     particleProps = new Float32Array(particlePropsLength);
 
-    for (let i = 100; i < particlePropsLength; i += particlePropCount) {
+    for (let i = 0; i < particlePropsLength; i += particlePropCount) {
       initParticle(i);
     }
   };

@@ -62,7 +62,7 @@ export default function Navbar() {
     { name: "Home", link: "/" },
     { name: "Features", link: "/#features" },
     { name: "About us", link: "/#about" },
-    { name: "Contact", link: "/#contact" },
+    { name: "Contact", link: "/contact" },
   ];
 
   return (

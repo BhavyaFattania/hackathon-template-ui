@@ -8,23 +8,23 @@ import { Hero } from "@/components/Hero";
 import { ScrollComponent } from "@/components/ScrollComponent";
 import LoadingSpinner from "@/components/UI/LoadingSpinner";
 import { Meteors } from '@/components/magicui/meteors';
-import { Scroll } from 'lucide-react';
 import { VortexDemo } from '@/components/VortexDemo';
+
 // Lazy load components for better performance
 const LoginPage = lazy(() => import("@/pages/Login"));
 const SignupPage = lazy(() => import("@/pages/Signup"));
+const ContactPage = lazy(() => import("@/pages/ContactPage"));
 
 function HomePage() {
   return (
     <MainLayout>
       <div className="space-y-0">
-        
         <Hero />
         <ScrollBasedVelocitySection />
         <Features />
         {/* Scroll animation showcase - reduced gap */}
         <div className="mt-0">
-        <ScrollComponent />
+          <ScrollComponent />
         </div>
         <VortexDemo />
       </div>
@@ -46,6 +46,7 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/signup" element={<SignupPage />} />
+              <Route path="/contact" element={<ContactPage />} />
             </Routes>
           </Suspense>
         </Router>

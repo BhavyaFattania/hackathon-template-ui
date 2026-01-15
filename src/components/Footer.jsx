@@ -30,7 +30,7 @@ const Footer = ({
     {
       title: "Product",
       links: [
-        { text: "Features", url: "#" },
+        { text: "Features", url: "/#features" },
         { text: "Pricing", url: "#" },
         { text: "Documentation", url: "#" },
         { text: "API", url: "#" },
@@ -66,7 +66,7 @@ const Footer = ({
 } = {}) => {
   return (
     <footer className="relative w-full bg-black/40 backdrop-blur-md border-t border-white/10">
-      <div className="container max-w-6xl mx-auto px-4">
+        <div className="container max-w-6xl mx-auto px-4">
         {/* Main Footer Content */}
         <div className="py-12 md:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">

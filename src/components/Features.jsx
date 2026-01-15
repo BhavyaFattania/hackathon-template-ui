@@ -1,3 +1,4 @@
+
 import React from "react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
@@ -329,7 +330,7 @@ const items = [
 // Main Features Component
 export default function Features() {
   return (
-    <section id="Features" className="relative w-full py-20 overflow-hidden">
+    <section id="features" className="relative w-full py-20 overflow-hidden">
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 text-xl">
         {/* Section Header */}
